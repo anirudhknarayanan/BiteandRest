@@ -1,0 +1,146 @@
+<div class="signup-bg">
+  <section class="signup-section">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <!-- LEFT : Hotel Name -->
+        <div class="col-md-6 d-none d-md-flex justify-content-center">
+          <div class="hotel-brand">
+            <h1>Bite & Rest</h1>
+            <p>Stay • Dine • Relax</p>
+          </div>
+        </div>
+
+        <!-- RIGHT : Signup Form -->
+        <div class="col-md-6">
+          <div class="signup-card card shadow-lg p-4">
+
+            <h2 class="text-center mb-4 signup-title">Sign Up</h2>
+
+            <form id="signupForm" action="/signup" method="POST" class="signup-form">
+
+              <div class="form-group input-wrap">
+                <label for="name">Full Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="form-control"
+                  placeholder="Your Name"
+                  required
+                >
+                <span class="icon"><i class="ion-person"></i></span>
+              </div>
+
+              <div class="form-group input-wrap">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-control"
+                  placeholder="Your Email"
+                  required
+                >
+                <span class="icon"><i class="ion-ios-email"></i></span>
+              </div>
+
+              <div class="form-group input-wrap">
+                <label for="phone">Phone Number</label>
+                <input
+                  type="text"
+                  id="phone"
+                  name="phone"
+                  class="form-control"
+                  placeholder="Your Phone"
+                >
+                <span class="icon"><i class="ion-ios-telephone"></i></span>
+              </div>
+
+              <div class="form-group input-wrap">
+                <label for="password">Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-control"
+                  placeholder="Password"
+                  required
+                >
+                <span class="icon"><i class="ion-ios-lock"></i></span>
+              </div>
+
+              <div class="form-group input-wrap">
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  class="form-control"
+                  placeholder="Confirm Password"
+                  required
+                >
+                <span class="icon"><i class="ion-ios-lock"></i></span>
+              </div>
+
+              <button type="submit" class="btn btn-block signup-btn">
+                Sign Up
+              </button>
+
+              <div class="text-center mt-3">
+                <p>
+                  Already have an account?
+                  <a href="/login" class="signup-link">Login</a>
+                </p>
+
+                <p class="or-text">or</p>
+
+                <a href="/auth/google" class="btn btn-danger btn-block">
+                  <i class="ion-social-google"></i> Sign up with Google
+                </a>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+
+
+<script>
+  $(document).ready(function() {
+    // Phone validation
+    $("#signupForm").on("submit", function(e) {
+      const phone = $("#phone").val().trim();
+      const phoneRegex = /^[0-9]{10}$/; // Only 10 digits
+
+      if(phone && !phoneRegex.test(phone)) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'error',
+          title: 'Invalid Phone Number',
+          text: 'Please enter a valid 10-digit phone number.'
+        });
+        return false;
+      }
+
+      const password = $("#password").val();
+      const confirmPassword = $("#confirmPassword").val();
+
+      if(password !== confirmPassword) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'error',
+          title: 'Password Mismatch',
+          text: 'Passwords do not match.'
+        });
+        return false;
+      }
+    });
+  });
+</script>
+
