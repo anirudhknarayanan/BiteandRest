@@ -15,7 +15,12 @@
         <div class="col-md-6">
           <div class="signup-card card shadow-lg p-4">
 
+            {{#if message}}
+            <h6 class="text-center mb-4 signup-title">{{message}}</h6>
+            {{/if}}
+
             <h2 class="text-center mb-4 signup-title">Login</h2>
+
 
             <form id="loginForm" action="/login" method="POST" class="signup-form" novalidate>
 

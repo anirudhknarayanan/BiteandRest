@@ -1,5 +1,5 @@
-   <!-- Navbar -->
- <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">Harbor<span>lights</span></a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav">
@@ -14,8 +14,35 @@
         <li class="nav-item"><a href="/about" class="nav-link">About Us</a></li>
         <li class="nav-item"><a href="/blog" class="nav-link">Blog</a></li>
         <li class="nav-item"><a href="/contact" class="nav-link">Contact</a></li>
-        <li class="nav-item"><a href="/contact" class="nav-link">Profile</a></li>
+       {{#if user}}
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle d-flex align-items-center"
+     href="#"
+     id="userDropdown"
+     role="button"
+     data-toggle="dropdown">
+    <i class="ion-person mr-2"></i>
+    {{user.name}}
+  </a>
+
+  <div class="dropdown-menu dropdown-menu-right">
+    <a class="dropdown-item" href="/profile">
+      <i class="ion-ios-person mr-2"></i> Profile
+    </a>
+   
+    <div class="dropdown-divider"></div>
+    <a class="dropdown-item text-danger" href="/logout">
+      <i class="ion-log-out mr-2"></i> Logout
+    </a>
+  </div>
+</li>
+{{else}}
+<li class="nav-item"><a href="/login" class="nav-link">Login</a></li>
+<li class="nav-item"><a href="/signup" class="nav-link">Sign Up</a></li>
+{{/if}}
+
+
       </ul>
     </div>
   </div>
-</nav> 
+</nav>

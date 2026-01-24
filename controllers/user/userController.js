@@ -1,12 +1,12 @@
 import User from "../../models/userSchema.js"
-import bcrypt from "bcryptjs";
+import bcrypt, { compare } from "bcryptjs";
 import jwt from "jsonwebtoken";
 import helpers from "../../helpers/userHelpers.js"
 
 
 const loadHomePage = async (req, res) => {
   try {
-    res.render("home", { user: true });
+    res.render("home", { user: res.locals.user });
   } catch (error) {
     console.error("Error loading home page:", error);
     res.status(500).render("error/500");
@@ -61,7 +61,7 @@ const signin = async (req, res) => {
     const otp = helpers.generateOtp()
 
     const emailSent = await helpers.sendVerificationMail(email, otp)
-    
+
 
     if (!emailSent) {
       return res.render("user/signup", { message: "email sending problem", hideHeader: true })
@@ -187,6 +187,51 @@ const resendOtp = async (req, res) => {
   }
 };
 
+const postLogin = async (req, res) => {
+
+  try {
+    console.log(req.body)
+    const { password, email } = req.body
+
+    const user = await User.findOne({ email })
+
+    if (!user) {
+      return res.render("user/login", { message: "invalid email or password", hideHeader: true })
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password)
+
+    if (!isMatch) {
+      return res.render("user/login", {
+        message: "Invalid email or password",
+        hideHeader: true
+      });
+    }
+
+    const token = jwt.sign({ _id: user._id, name: user.name, email: user.email }, process.env.JWT_SECRET,
+      { expiresIn: "1d" }
+    )
+
+    // 4️⃣ Send token as cookie (HTTP-only for security)
+    res.cookie("token", token, {
+      httpOnly: true,
+      maxAge: 1000 * 60 * 60 * 24, // 1 day
+    });
+
+    return res.redirect("/")
+
+  } catch (error) {
+    console.error("Login error:", error);
+    return res.render("user/login", {
+      message: "Something went wrong. Try again.",
+      hideHeader: true
+    });
+  }
+
+
+
+}
+
 
 export default {
   loadHomePage,
@@ -194,5 +239,6 @@ export default {
   userLogin,
   signin,
   verifyOtp,
-  resendOtp
+  resendOtp,
+  postLogin
 };
