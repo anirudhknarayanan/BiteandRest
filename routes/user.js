@@ -2,7 +2,11 @@ import express from "express"
 const router = express.Router()
 
 import userController from "../controllers/user/userController.js"
+
 router.get("/signup",userController.signupPage)
+router.post("/signup",userController.signin)
+router.post("/verify-otp",userController.verifyOtp)
+router.post("/resend-otp",userController.resendOtp)
 router.get("/login",userController.userLogin)
 router.get("/",userController.loadHomePage)
 

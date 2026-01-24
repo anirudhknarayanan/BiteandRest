@@ -16,76 +16,53 @@
           <div class="signup-card card shadow-lg p-4">
 
             <h2 class="text-center mb-4 signup-title">Sign Up</h2>
+            {{#if message}}
+            <h6 class="text-center mb-4 signup-title">{{message}}</h6>
+            {{/if}}
 
-            <form id="signupForm" action="/signup" method="POST" class="signup-form">
+            <form id="signupForm" action="/signup" method="POST" class="signup-form" novalidate>
 
+              <!-- NAME -->
               <div class="form-group input-wrap">
                 <label for="name">Full Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  class="form-control"
-                  placeholder="Your Name"
-                  required
-                >
+                <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
                 <span class="icon"><i class="ion-person"></i></span>
+                <div class="error-msg" id="nameError"></div>
               </div>
 
+              <!-- EMAIL -->
               <div class="form-group input-wrap">
                 <label for="email">Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  class="form-control"
-                  placeholder="Your Email"
-                  required
-                >
+                <input type="email" id="email" name="email" class="form-control" placeholder="Your Email" required>
                 <span class="icon"><i class="ion-ios-email"></i></span>
+                <div class="error-msg" id="emailError"></div>
               </div>
 
+              <!-- PHONE -->
               <div class="form-group input-wrap">
                 <label for="phone">Phone Number</label>
-                <input
-                  type="text"
-                  id="phone"
-                  name="phone"
-                  class="form-control"
-                  placeholder="Your Phone"
-                >
+                <input type="text" id="phone" name="phone" class="form-control" placeholder="Your Phone">
                 <span class="icon"><i class="ion-ios-telephone"></i></span>
+                <div class="error-msg" id="phoneError"></div>
               </div>
 
+              <!-- PASSWORD -->
               <div class="form-group input-wrap">
                 <label for="password">Password</label>
-                <input
-                  type="password"
-                  id="password"
-                  name="password"
-                  class="form-control"
-                  placeholder="Password"
-                  required
-                >
+                <input type="password" id="password" name="password" class="form-control" placeholder="Password" required>
                 <span class="icon"><i class="ion-ios-lock"></i></span>
+                <div class="error-msg" id="passwordError"></div>
               </div>
 
+              <!-- CONFIRM PASSWORD -->
               <div class="form-group input-wrap">
                 <label for="confirmPassword">Confirm Password</label>
-                <input
-                  type="password"
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  class="form-control"
-                  placeholder="Confirm Password"
-                  required
-                >
+                <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="Confirm Password" required>
                 <span class="icon"><i class="ion-ios-lock"></i></span>
+                <div class="error-msg" id="confirmPasswordError"></div>
               </div>
 
-              <button type="submit" class="btn btn-block signup-btn">
-                Sign Up
-              </button>
+              <button type="submit" class="btn btn-block signup-btn">Sign Up</button>
 
               <div class="text-center mt-3">
                 <p>
@@ -109,38 +86,78 @@
   </section>
 </div>
 
-
-
+<!-- VALIDATION SCRIPT -->
 <script>
-  $(document).ready(function() {
-    // Phone validation
-    $("#signupForm").on("submit", function(e) {
-      const phone = $("#phone").val().trim();
-      const phoneRegex = /^[0-9]{10}$/; // Only 10 digits
+  const signupForm = document.getElementById('signupForm');
 
-      if(phone && !phoneRegex.test(phone)) {
-        e.preventDefault();
-        Swal.fire({
-          icon: 'error',
-          title: 'Invalid Phone Number',
-          text: 'Please enter a valid 10-digit phone number.'
-        });
-        return false;
-      }
+  signupForm.addEventListener('submit', function(e) {
+    let valid = true;
 
-      const password = $("#password").val();
-      const confirmPassword = $("#confirmPassword").val();
+    // Get values
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
 
-      if(password !== confirmPassword) {
-        e.preventDefault();
-        Swal.fire({
-          icon: 'error',
-          title: 'Password Mismatch',
-          text: 'Passwords do not match.'
-        });
-        return false;
-      }
-    });
+    // Get error divs
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const phoneError = document.getElementById('phoneError');
+    const passwordError = document.getElementById('passwordError');
+    const confirmPasswordError = document.getElementById('confirmPasswordError');
+
+    // Clear previous errors
+    [nameError, emailError, phoneError, passwordError, confirmPasswordError].forEach(div => div.textContent = '');
+
+    // NAME validation
+    if (!name) {
+      nameError.textContent = 'Full name is required.';
+      valid = false;
+    }
+
+    // EMAIL validation
+    if (!email) {
+      emailError.textContent = 'Email is required.';
+      valid = false;
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      emailError.textContent = 'Please enter a valid email address.';
+      valid = false;
+    }
+
+    // PHONE validation (optional)
+    if (phone && !/^[0-9]{10}$/.test(phone)) {
+      phoneError.textContent = 'Please enter a valid 10-digit phone number.';
+      valid = false;
+    }
+
+    // PASSWORD validation
+    if (!password) {
+      passwordError.textContent = 'Password is required.';
+      valid = false;
+    } else if (password.length < 6) {
+      passwordError.textContent = 'Password must be at least 6 characters long.';
+      valid = false;
+    }
+
+    // CONFIRM PASSWORD validation
+    if (!confirmPassword) {
+      confirmPasswordError.textContent = 'Please confirm your password.';
+      valid = false;
+    } else if (password !== confirmPassword) {
+      confirmPasswordError.textContent = 'Passwords do not match.';
+      valid = false;
+    }
+
+    // Prevent form submission if invalid
+    if (!valid) e.preventDefault();
   });
 </script>
 
+<style>
+  .error-msg {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 5px;
+  }
+</style>

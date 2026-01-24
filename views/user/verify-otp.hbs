@@ -1,0 +1,109 @@
+<div class="otp-bg">
+  <div class="container">
+    <div class="row align-items-center justify-content-center min-vh-100">
+
+      <!-- Left brand section -->
+      <div class="col-md-6 d-none d-md-flex flex-column justify-content-center">
+        <h1 class="brand-title">Bite & Rest</h1>
+        <p class="brand-subtitle">Verify your account to continue</p>
+      </div>
+
+      <!-- OTP Card -->
+      <div class="col-md-5">
+        <div class="otp-card shadow-lg p-4">
+          {{#if message}}
+          <h6 class="text-center mb-3 otp-title">{{message}}</h6>
+          {{/if}}
+
+          <h3 class="text-center mb-3 otp-title">Verify OTP</h3>
+          <p class="text-center text-muted">
+            Enter the 6-digit OTP sent to your email
+          </p>
+
+          <form action="/verify-otp" method="POST" id="otpForm">
+
+            <input type="hidden" name="token" value="{{token}}">
+
+            <div class="form-group">
+              <input
+                type="text"
+                name="otp"
+                id="otp"
+                maxlength="6"
+                class="form-control otp-input"
+                placeholder="Enter OTP"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-block otp-btn">
+              Verify OTP
+            </button>
+
+          </form>
+
+          <div class="text-center mt-3">
+            <p id="timerText">Resend OTP in <span id="timer">60</span>s</p>
+
+            <button
+              id="resendBtn"
+              class="btn btn-link d-none"
+              onclick="resendOtp()"
+            >
+              Resend OTP
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script>
+  let timeLeft = 20;
+  const timerEl = document.getElementById("timer");
+  const resendBtn = document.getElementById("resendBtn");
+  const timerText = document.getElementById("timerText");
+
+  const countdown = setInterval(() => {
+    timeLeft--;
+    timerEl.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      timerText.classList.add("d-none");
+      resendBtn.classList.remove("d-none");
+    }
+  }, 1000);
+
+ function resendOtp() {
+  const token = document.querySelector('input[name="token"]').value;
+
+  fetch("/resend-otp", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token }),
+  })
+    .then((res) => res.json())
+    .then((data) => {
+      if (data.success) {
+        alert(data.message || "OTP resent!");
+        document.querySelector('input[name="token"]').value = data.token;
+
+        // Reset timer
+        timeLeft = 60;
+        timerEl.textContent = timeLeft;
+        timerText.classList.remove("d-none");
+        resendBtn.classList.add("d-none");
+        startCountdown();
+      } else {
+        alert(data.message || "Failed to resend OTP");
+      }
+    })
+    .catch((err) => console.error(err));
+}
+
+</script>

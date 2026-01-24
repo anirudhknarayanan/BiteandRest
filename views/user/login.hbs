@@ -17,8 +17,9 @@
 
             <h2 class="text-center mb-4 signup-title">Login</h2>
 
-            <form action="/login" method="POST" class="signup-form">
+            <form id="loginForm" action="/login" method="POST" class="signup-form" novalidate>
 
+              <!-- EMAIL -->
               <div class="form-group input-wrap">
                 <label for="email">Email</label>
                 <input
@@ -30,8 +31,10 @@
                   required
                 >
                 <span class="icon"><i class="ion-ios-email"></i></span>
+                <div class="error-msg" id="emailError"></div>
               </div>
 
+              <!-- PASSWORD -->
               <div class="form-group input-wrap">
                 <label for="password">Password</label>
                 <input
@@ -43,6 +46,7 @@
                   required
                 >
                 <span class="icon"><i class="ion-ios-lock"></i></span>
+                <div class="error-msg" id="passwordError"></div>
               </div>
 
               <button type="submit" class="btn btn-block signup-btn">
@@ -70,3 +74,52 @@
     </div>
   </section>
 </div>
+
+<!-- FORM VALIDATION SCRIPT -->
+<script>
+  const loginForm = document.getElementById('loginForm');
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+  const emailError = document.getElementById('emailError');
+  const passwordError = document.getElementById('passwordError');
+
+  loginForm.addEventListener('submit', function (e) {
+    let valid = true;
+
+    // Clear previous errors
+    emailError.textContent = '';
+    passwordError.textContent = '';
+
+    // Email validation
+    if (!emailInput.value) {
+      emailError.textContent = 'Email is required.';
+      valid = false;
+    } else if (!/\S+@\S+\.\S+/.test(emailInput.value)) {
+      emailError.textContent = 'Please enter a valid email address.';
+      valid = false;
+    }
+
+    // Password validation
+    if (!passwordInput.value) {
+      passwordError.textContent = 'Password is required.';
+      valid = false;
+    } else if (passwordInput.value.length < 6) {
+      passwordError.textContent = 'Password must be at least 6 characters long.';
+      valid = false;
+    }
+
+    // Prevent form submission if invalid
+    if (!valid) {
+      e.preventDefault();
+    }
+  });
+</script>
+
+<style>
+  .error-msg {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 5px;
+  }
+</style>
+

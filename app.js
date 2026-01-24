@@ -8,9 +8,16 @@ import userRouter from "./routes/user.js";
 import adminRouter from "./routes/admin.js";
 
 dotenv.config();
-connectDb();
+connectDb().then(() => {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+  });
+});
 
 const app = express();
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // Fix __dirname for ES Modules
 const __filename = fileURLToPath(import.meta.url);
@@ -41,7 +48,7 @@ app.use("/", userRouter);
 app.use("/admin", adminRouter);
 
 // ===== Server =====
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, '0.0.0.0',() => {
   console.log(`server runnin on ${PORT}`);
 

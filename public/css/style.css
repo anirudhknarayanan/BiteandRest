@@ -906,7 +906,7 @@ body {
 
 /* Title */
 .signup-title {
-  color: #2f89fc;
+  color: #3f464d;
 }
 
 /* Form icons */
@@ -989,3 +989,68 @@ body {
     url("/images/bg_4.jpg") center / cover no-repeat;
 }
 
+
+/* Background */
+.otp-bg {
+  background: linear-gradient(
+      rgba(0, 0, 0, 0.6),
+      rgba(0, 0, 0, 0.6)
+    ),
+    url("/images/bg_2.jpg") no-repeat center center/cover;
+  min-height: 100vh;
+}
+
+/* Brand */
+.brand-title {
+  color: #fff;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  color: #ddd;
+  font-size: 18px;
+}
+
+/* OTP Card */
+.otp-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  color: #fff;
+}
+
+/* Inputs */
+.otp-input {
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 6px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #e0c2c2;
+}
+
+.otp-input::placeholder {
+  color: #ddd;
+}
+
+.otp-input:focus {
+  box-shadow: none;
+  border-color: #e0c2c2;
+}
+
+/* Button */
+.otp-btn {
+  background: #9f9f9f;
+  color: #000;
+  font-weight: 600;
+}
+
+.otp-btn:hover {
+  background: #d4a9a9;
+}
+
+/* Timer */
+#timerText {
+  color: #eee;
+}
