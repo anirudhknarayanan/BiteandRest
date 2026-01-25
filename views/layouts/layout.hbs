@@ -32,17 +32,12 @@
 </head>
 
 <body>
-
-
-  {{#unless hideHeader}}
-    {{#if user}}
-      {{> userHeader}}
-    {{else}}
-      {{> adminHeader}}
-    {{/if}}
-  {{/unless}}
+{{#if showHeader}}
+    {{> userHeader}}
+  {{/if}}
 
   {{{body}}}
+
 
   <!-- jQuery -->
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>

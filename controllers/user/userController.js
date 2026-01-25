@@ -6,16 +6,16 @@ import helpers from "../../helpers/userHelpers.js"
 
 const loadHomePage = async (req, res) => {
   try {
-    res.render("home", { user: res.locals.user });
+    res.render("home", {showHeader:true});
   } catch (error) {
     console.error("Error loading home page:", error);
-    res.status(500).render("error/500");
+   
   }
 };
 
 const signupPage = async (req, res) => {
   try {
-    res.render("user/signup", { hideHeader: true });
+    res.render("user/signup", { showHeader: false });
   } catch (error) {
     console.error("Error loading signup page:", error);
     res.status(500).render("error/500");
@@ -24,7 +24,7 @@ const signupPage = async (req, res) => {
 
 const userLogin = async (req, res) => {
   try {
-    res.render("user/login", { hideHeader: true });
+    res.render("user/login", { showHeader: false });
   } catch (error) {
     console.error("Error loading login page:", error);
     res.status(500).render("error/500");
@@ -55,7 +55,8 @@ const signin = async (req, res) => {
       } else {
         message += "this phone.";
       }
-      return res.render("user/signup", { message, hideHeader: true })
+      return res.render("user/signup", { message, showHeader: false
+       })
     }
 
     const otp = helpers.generateOtp()
@@ -64,7 +65,7 @@ const signin = async (req, res) => {
 
 
     if (!emailSent) {
-      return res.render("user/signup", { message: "email sending problem", hideHeader: true })
+      return res.render("user/signup", { message: "email sending problem", showHeader: false })
     }
 
 
@@ -72,7 +73,7 @@ const signin = async (req, res) => {
     // 5️⃣ Create a JWT token with OTP
     const token = jwt.sign({ name, email, phone, password, otp }, process.env.JWT_SECRET, { expiresIn: "10m" });
 
-    res.render("user/verify-otp", { hideHeader: true, token })
+    res.render("user/verify-otp", { showHeader: false, token })
 
     console.log("otp send", otp);
 
@@ -204,7 +205,7 @@ const postLogin = async (req, res) => {
     if (!isMatch) {
       return res.render("user/login", {
         message: "Invalid email or password",
-        hideHeader: true
+        showHeader: false
       });
     }
 
@@ -224,12 +225,18 @@ const postLogin = async (req, res) => {
     console.error("Login error:", error);
     return res.render("user/login", {
       message: "Something went wrong. Try again.",
-      hideHeader: true
+      showHeader: false
     });
   }
 
 
 
+}
+const logout = (req,res)=>{
+   res.clearCookie("token");
+
+  
+  res.redirect("/login");
 }
 
 
@@ -240,5 +247,6 @@ export default {
   signin,
   verifyOtp,
   resendOtp,
-  postLogin
+  postLogin,
+  logout
 };

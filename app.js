@@ -6,6 +6,7 @@ import { fileURLToPath } from "url";
 import expHbs from "express-handlebars";
 import cookieParser from "cookie-parser";
 import { userOptional } from "./middlewares/auth.js";
+
 import userRouter from "./routes/user.js";
 import adminRouter from "./routes/admin.js";
 
@@ -16,9 +17,11 @@ const PORT = process.env.PORT || 3000;
 
 // ===== Middlewares =====
 app.use(cookieParser());
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(userOptional);
+
 
 // ===== Fix __dirname for ES Modules =====
 const __filename = fileURLToPath(import.meta.url);
