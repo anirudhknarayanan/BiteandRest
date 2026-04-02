@@ -26,6 +26,7 @@
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet" />
 
+
   <!-- Custom CSS -->
   <link rel="stylesheet" href="/css/style.css">
 
@@ -38,6 +39,9 @@
 
   {{{body}}}
 
+  
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
 
   <!-- jQuery -->
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -49,6 +53,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 
   <!-- Initialize Carousels -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
   <script>
     $(document).ready(function () {
       $(".home-slider").owlCarousel({
@@ -80,6 +87,25 @@
       // You can use jQuery UI or Bootstrap Datepicker here
       $(".checkin_date, .checkout_date").attr("placeholder", "Select date");
     });
+
+  $(document).ready(function () {
+
+    $(".checkin_date").datepicker({
+      dateFormat: "dd-mm-yy",
+      minDate: 0,
+      onSelect: function (date) {
+        $(".checkout_date").datepicker("option", "minDate", date);
+        $(".checkout_date").datepicker("show");
+      }
+    });
+
+    $(".checkout_date").datepicker({
+      dateFormat: "dd-mm-yy",
+      minDate: 0
+    });
+
+  });
+    
   </script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </body>

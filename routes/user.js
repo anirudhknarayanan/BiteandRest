@@ -2,6 +2,7 @@ import express from "express"
 const router = express.Router()
 
 import userController from "../controllers/user/userController.js"
+import checkinController from "../controllers/user/checkinController.js"
 import {userOptional,verifyToken} from "../middlewares/auth.js"
 
 router.get("/signup",userController.signupPage)
@@ -12,5 +13,9 @@ router.get("/login",userController.userLogin)
 router.post("/login",userController.postLogin)
 router.get("/logout",userController.logout)
 router.get("/",userController.loadHomePage)
+
+
+//hotel
+router.get("/rooms",checkinController.loadRooms)
 
 export default router

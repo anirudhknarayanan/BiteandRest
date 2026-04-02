@@ -65,9 +65,12 @@
 
                 <p class="or-text">or</p>
 
-                <a href="/auth/google" class="btn btn-danger btn-block">
-                  <i class="ion-social-google"></i> Login with Google
-                </a>
+                <div id="g_id_onload"
+     data-client_id="{{GOOGLE_CLIENT_ID}}"
+     data-callback="handleGoogleLogin">
+</div>
+
+<div class="g_id_signin" data-theme="outline" data-size="large"></div>
               </div>
 
             </form>
@@ -119,6 +122,34 @@
     }
   });
 </script>
+
+<script>
+  function handleGoogleLogin(response) {
+    // response.credential === GOOGLE ID TOKEN
+    fetch("/auth/google", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        token: response.credential
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        window.location.href = "/";
+      } else {
+        alert("Google login failed");
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Something went wrong");
+    });
+  }
+</script>
+
 
 <style>
   .error-msg {
