@@ -1,8 +1,8 @@
 import express from "express"
 const router = express.Router()
 
-import userController from "../controllers/user/userController.js"
+import adminController from "../controllers/admin/adminController.js"
 
-router.get("/",userController.loadHomePage)
+router.get("/",adminController.loadDashboard)
 
 export default router

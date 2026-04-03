@@ -16,6 +16,7 @@ router.get("/",userController.loadHomePage)
 
 
 //hotel
-router.get("/rooms",checkinController.loadRooms)
+router.get("/rooms",verifyToken,checkinController.loadRooms)
+router.get("/roomDetails",verifyToken,checkinController.roomDetails)
 
 export default router

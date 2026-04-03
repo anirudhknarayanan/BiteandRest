@@ -210,13 +210,14 @@ const postLogin = async (req, res) => {
     }
 
     const token = jwt.sign({ _id: user._id, name: user.name, email: user.email }, process.env.JWT_SECRET,
-      { expiresIn: "1d" }
+      { expiresIn: "30m" }
     )
 
     // 4️⃣ Send token as cookie (HTTP-only for security)
     res.cookie("token", token, {
       httpOnly: true,
-      maxAge: 1000 * 60 * 60 * 24, // 1 day
+      maxAge: 1000 * 60 * 30, // 30 minutes
+      
     });
 
     return res.redirect("/")

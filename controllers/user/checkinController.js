@@ -7,10 +7,18 @@ const loadRooms = async (req,res)=>{
         
     }
 }
+const roomDetails = async(req,res)=>{
+    try {
+        res.render("user/rooms-single")
+    } catch (error) {
+        
+    }
+}
 
 
 export default {
 
-loadRooms
+loadRooms,
+roomDetails
 
 }
