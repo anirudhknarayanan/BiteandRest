@@ -1,0 +1,116 @@
+<div class="signup-bg login-bg">
+  <section class="signup-section">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <!-- LEFT : Hotel Name -->
+        <div class="col-md-6 d-none d-md-flex justify-content-center">
+          <div class="hotel-brand">
+            <h1>Bite & Rest</h1>
+            <p>Stay • Dine • Relax</p>
+          </div>
+        </div>
+
+        <!-- RIGHT : Login Form -->
+        <div class="col-md-6">
+          <div class="signup-card card shadow-lg p-4">
+
+            {{#if message}}
+            <h6 class="text-center mb-4 signup-title">{{message}}</h6>
+            {{/if}}
+
+            <h2 class="text-center mb-4 signup-title">Login</h2>
+
+
+            <form id="loginForm" action="/admin/login" method="POST" class="signup-form" novalidate>
+
+              <!-- EMAIL -->
+              <div class="form-group input-wrap">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-control"
+                  placeholder="Your Email"
+                  required
+                >
+                <span class="icon"><i class="ion-ios-email"></i></span>
+                <div class="error-msg" id="emailError"></div>
+              </div>
+
+              <!-- PASSWORD -->
+              <div class="form-group input-wrap">
+                <label for="password">Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-control"
+                  placeholder="Password"
+                  required
+                >
+                <span class="icon"><i class="ion-ios-lock"></i></span>
+                <div class="error-msg" id="passwordError"></div>
+              </div>
+
+              <button type="submit" class="btn btn-block signup-btn">
+                Login
+              </button>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const loginForm = document.getElementById('loginForm');
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+  const emailError = document.getElementById('emailError');
+  const passwordError = document.getElementById('passwordError');
+
+  loginForm.addEventListener('submit', function (e) {
+    let valid = true;
+
+    // Clear previous errors
+    emailError.textContent = '';
+    passwordError.textContent = '';
+
+    // Email validation
+    if (!emailInput.value) {
+      emailError.textContent = 'Email is required.';
+      valid = false;
+    } else if (!/\S+@\S+\.\S+/.test(emailInput.value)) {
+      emailError.textContent = 'Please enter a valid email address.';
+      valid = false;
+    }
+
+    // Password validation
+    if (!passwordInput.value) {
+      passwordError.textContent = 'Password is required.';
+      valid = false;
+    } else if (passwordInput.value.length < 6) {
+      passwordError.textContent = 'Password must be at least 6 characters long.';
+      valid = false;
+    }
+
+    // Prevent form submission if invalid
+    if (!valid) {
+      e.preventDefault();
+    }
+  });
+</script>
+
+<style>
+  .error-msg {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 5px;
+  }
+</style>

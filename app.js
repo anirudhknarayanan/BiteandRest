@@ -48,8 +48,9 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 
 // ===== Routes =====
-app.use("/", userRouter);
 app.use("/admin", adminRouter);
+app.use("/", userRouter);
+
 
 // ===== Start Server AFTER DB =====
 connectDb()

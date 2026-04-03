@@ -6,10 +6,10 @@ import helpers from "../../helpers/userHelpers.js"
 
 const loadHomePage = async (req, res) => {
   try {
-    res.render("home", {showHeader:true});
+    res.render("home", { showHeader: true });
   } catch (error) {
     console.error("Error loading home page:", error);
-   
+
   }
 };
 
@@ -55,8 +55,9 @@ const signin = async (req, res) => {
       } else {
         message += "this phone.";
       }
-      return res.render("user/signup", { message, showHeader: false
-       })
+      return res.render("user/signup", {
+        message, showHeader: false
+      })
     }
 
     const otp = helpers.generateOtp()
@@ -209,7 +210,7 @@ const postLogin = async (req, res) => {
       });
     }
 
-    const token = jwt.sign({ _id: user._id, name: user.name, email: user.email }, process.env.JWT_SECRET,
+    const token = jwt.sign({ _id: user._id, name: user.name, email: user.email, isAdmin: user.isAdmin }, process.env.JWT_SECRET,
       { expiresIn: "30m" }
     )
 
@@ -217,10 +218,10 @@ const postLogin = async (req, res) => {
     res.cookie("token", token, {
       httpOnly: true,
       maxAge: 1000 * 60 * 30, // 30 minutes
-      
+
     });
 
-    return res.redirect("/")
+   return res.redirect("/");
 
   } catch (error) {
     console.error("Login error:", error);
@@ -233,10 +234,10 @@ const postLogin = async (req, res) => {
 
 
 }
-const logout = (req,res)=>{
-   res.clearCookie("token");
+const logout = (req, res) => {
+  res.clearCookie("token");
 
-  
+
   res.redirect("/login");
 }
 
