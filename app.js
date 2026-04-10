@@ -6,6 +6,7 @@ import { fileURLToPath } from "url";
 import expHbs from "express-handlebars";
 import cookieParser from "cookie-parser";
 import { userOptional } from "./middlewares/auth.js";
+import hbsHelpers from "./helpers/hbsHelpers.js"
 
 import userRouter from "./routes/user.js";
 import adminRouter from "./routes/admin.js";
@@ -38,6 +39,7 @@ app.engine(
       path.join(__dirname, "views/partials/admin"),
       path.join(__dirname, "views/partials/user"),
     ],
+     helpers: hbsHelpers,
   })
 );
 
@@ -50,6 +52,8 @@ app.use(express.static(path.join(__dirname, "public")));
 // ===== Routes =====
 app.use("/admin", adminRouter);
 app.use("/", userRouter);
+
+app.use('/uploads', express.static('public/uploads'));
 
 
 // ===== Start Server AFTER DB =====

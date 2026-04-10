@@ -1,1 +1,82 @@
-<h1>hii</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+
+<div class="admin-wrapper">
+    <nav class="admin-sidebar">
+        <div class="admin-logo">
+            <h2>Hotel<span>Admin</span></h2>
+        </div>
+        <ul class="admin-nav">
+            <li class="active"><a href="#">Dashboard</a></li>
+            <li><a href="#">Manage Rooms</a></li>
+            <li><a href="#">Bookings</a></li>
+            <li><a href="#">Customers</a></li>
+            <li><a href="/admin/category">Category</a></li>
+            <li class="logout"><a href="#">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="admin-main">
+        <header class="admin-header">
+            <h3>Welcome back, Manager</h3>
+            <div class="user-profile">
+                <img src="/images/user-1.jpg" alt="Admin" class="user-img-small">
+            </div>
+        </header>
+
+        <section class="admin-stats">
+            <div class="stat-card">
+                <span class="subheading">Total Bookings</span>
+                <h2>1,240</h2>
+            </div>
+            <div class="stat-card">
+                <a href="/admin/availableRooms"><span class="subheading">Available Rooms</span></a>
+                <h2>24</h2>
+            </div>
+            <div class="stat-card">
+                <span class="subheading">Revenue</span>
+                <h2 style="color: #21cc7a;">$45,200</h2>
+            </div>
+        </section>
+
+        <section class="admin-content">
+            <div class="recent-bookings-card">
+                <div class="heading-section mb-4">
+                    <h2>Recent Bookings</h2>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Guest</th>
+                            <th>Room Type</th>
+                            <th>Check In</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>John Doe</td>
+                            <td>Suite Room</td>
+                            <td>Oct 24, 2023</td>
+                            <td><span class="badge badge-paid">Paid</span></td>
+                            <td><button class="btn-custom py-1 px-3">Edit</button></td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

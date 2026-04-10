@@ -1,0 +1,167 @@
+<div class="admin-main">
+    <header class="d-flex justify-content-between align-items-center mb-5">
+        <div class="heading-section">
+            <span class="subheading">Inventory</span>
+            <h2 class="mb-0">Available Rooms</h2>
+        </div>
+
+        <button type="button" class="btn btn-add-room" data-toggle="modal" data-target="#addRoomModal">
+            <span>+</span> Add New Room
+        </button>
+    </header>
+
+    <div class="row" id="roomsContainer">
+        </div>
+</div>
+
+<div class="modal fade" id="addRoomModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content admin-card">
+            <div class="modal-header">
+                <h5 class="modal-title">Register New Room</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            
+            <div class="modal-body" style="max-height: 75vh; overflow-y: auto;">
+                <form id="addRoomForm" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-3">
+                            <label class="font-weight-bold">Room Number</label>
+                            <input type="text" name="roomNumber" class="form-control" placeholder="e.g. 101" required>
+                        </div>
+                        <div class="col-md-6 form-group mb-3">
+                            <label class="font-weight-bold">Floor</label>
+                            <input type="number" name="floor" class="form-control" placeholder="1" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-3">
+                            <label class="font-weight-bold">Category</label>
+                            <select name="categoryId" class="form-control" id="categorySelect" required>
+                                <option value="" selected disabled>Select Category</option>
+                                <option value="King Room">King Room</option>
+                                <option value="Suite Room">Suite Room</option>
+                                <option value="Family Room">Family Room</option>
+                                <option value="Deluxe Room">Deluxe Room</option>
+                                <option value="Luxury Room">Luxury Room</option>
+                                <option value="Superior Room">Superior Room</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 form-group mb-3">
+                            <label class="font-weight-bold">Room View</label>
+                            <select name="viewType" class="form-control" required>
+                                <option value="" selected disabled>Select View</option>
+                                <option value="Sea View">Sea View</option>
+                                <option value="Beach View">Beach View</option>
+                                <option value="City View">City View</option>
+                                <option value="Garden View">Garden View</option>
+                                <option value="Pool View">Pool View</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Price Per Night ($)</label>
+                        <input type="number" name="pricePerNight" class="form-control" placeholder="250" required>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold text-uppercase" style="font-size: 12px; color: #888;">5-Star Amenities</label>
+                        <div class="amenities-grid p-3 border rounded bg-light">
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="features" value="Free WiFi" class="custom-control-input" id="wifi">
+                                <label class="custom-control-label" for="wifi">Free WiFi</label>
+                            </div>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="features" value="Mini Bar" class="custom-control-input" id="minibar">
+                                <label class="custom-control-label" for="minibar">Mini Bar</label>
+                            </div>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="features" value="AC" class="custom-control-input" id="ac">
+                                <label class="custom-control-label" for="ac">Air Conditioning</label>
+                            </div>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="features" value="Smart TV" class="custom-control-input" id="tv">
+                                <label class="custom-control-label" for="tv">Smart TV</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold text-uppercase" style="font-size: 12px; color: #888;">Photos (Max 4)</label>
+                        <div class="custom-file mb-3">
+                            <input type="file" name="roomPhotos" class="custom-file-input" id="roomPhotos" multiple accept="image/*">
+                            <label class="custom-file-label" for="roomPhotos">Select up to 4 images...</label>
+                        </div>
+                        <div id="imagePreview" class="d-flex flex-wrap align-content-start p-2 border rounded" style="min-height: 100px; background: #fdfdfd; border: 2px dashed #cbd5e0 !important; gap: 10px;">
+                            <span class="text-muted small w-100 text-center my-auto">Selected photos will appear here</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-add-room btn-block border-0 shadow-sm mt-3">Confirm Add Room</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+$(document).ready(function() {
+    // We use a DataTransfer object to manage files continuously
+    let dt = new DataTransfer();
+
+    $('body').on('change', '#roomPhotos', function() {
+        const previewContainer = $('#imagePreview');
+        const files = this.files;
+        
+        // Check if adding these new files exceeds 4
+        if (dt.items.length + files.length > 4) {
+            alert("Maximum 4 photos allowed total.");
+            return; // Stop here
+        }
+
+        // Add new files to our internal "dt" object
+        Array.from(files).forEach((file) => {
+            dt.items.add(file);
+            
+            // Generate Thumbnail
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgHtml = `
+                    <div class="selected-image-card" style="position: relative; width: 80px; height: 80px;" data-name="${file.name}">
+                        <img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 2px solid #21cc7a;">
+                        <div class="remove-img" style="position: absolute; top: -5px; right: -5px; background: #ff4d4d; color: white; width: 20px; height: 20px; border-radius: 50%; text-align: center; cursor: pointer; font-size: 14px; font-weight: bold;">×</div>
+                    </div>
+                `;
+                previewContainer.append(imgHtml);
+            }
+            reader.readAsDataURL(file);
+        });
+
+        // Update the actual input files with our new list
+        document.getElementById('roomPhotos').files = dt.files;
+        $('#placeholder-text').hide();
+    });
+
+    // Delegate remove click
+    $('#imagePreview').on('click', '.remove-img', function() {
+        const parent = $(this).parent();
+        const fileName = parent.data('name');
+        
+        // Remove from DataTransfer
+        for (let i = 0; i < dt.items.length; i++) {
+            if (dt.items[i].getAsFile().name === fileName) {
+                dt.items.remove(i);
+                break;
+            }
+        }
+        
+        // Remove from DOM and update Input
+        parent.remove();
+        document.getElementById('roomPhotos').files = dt.files;
+    });
+});
+
+</script>

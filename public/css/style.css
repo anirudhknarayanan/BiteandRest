@@ -1488,3 +1488,418 @@ body {
   border-radius: 10px;
   border: none;
 }
+
+/* admin */
+
+/* Layout Wrapper */
+.admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar Styling - Using your dark theme colors */
+.admin-sidebar {
+  width: 260px;
+  background: #222;
+  color: #fff;
+  padding: 30px 20px;
+}
+
+.admin-logo h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 50px;
+  color: #fff;
+}
+
+.admin-logo span {
+  color: #f96d00; /* Reusing your orange */
+}
+
+.admin-nav {
+  list-style: none;
+  padding: 0;
+}
+
+.admin-nav li {
+  margin-bottom: 15px;
+}
+
+.admin-nav li a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-weight: 500;
+  display: block;
+  padding: 10px 15px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.admin-nav li.active a, .admin-nav li a:hover {
+  background: #21cc7a; /* Your Green */
+  color: #fff;
+}
+
+/* Main Content Area */
+.admin-main {
+  flex: 1;
+  background: #f8f9fa;
+  padding: 30px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.user-img-small {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Stats Cards */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Table Styling */
+.recent-bookings-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 15px;
+  border-bottom: 2px solid #f2f2f2;
+  color: #000;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.admin-table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  color: #555;
+}
+
+.badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.badge-paid {
+  background: rgba(33, 204, 122, 0.1);
+  color: #21cc7a;
+}
+
+.logout {
+    margin-top: 50px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+/* Button Styling */
+.btn-add-room {
+    background: #21cc7a !important;
+    color: #fff !important;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s all ease;
+    box-shadow: 0px 10px 20px rgba(33, 204, 122, 0.2);
+}
+
+.btn-add-room:hover {
+    background: #000 !important;
+    transform: translateY(-2px);
+}
+
+/* Modal Customization */
+/* Main Modal Card */
+.admin-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+    overflow: hidden; /* Keeps border-radius on children */
+}
+
+.modal-header {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 20px 30px;
+    background-color: #fff;
+}
+
+/* Scrollable Modal Body */
+.modal-body {
+    padding: 30px;
+    max-height: 70vh; /* Limits height so footer/header stay visible */
+    overflow-y: auto;
+}
+
+/* Form Controls & Labels */
+.modal-body label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.modal-body .form-control {
+    height: 48px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.modal-body .form-control:focus {
+    border-color: #21cc7a;
+    box-shadow: 0 0 0 3px rgba(33, 204, 122, 0.1);
+}
+
+/* 5-Star Amenities Grid */
+.amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #edf2f7;
+    border-radius: 10px;
+}
+
+.custom-control-label {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: #4a5568;
+}
+
+/* Image Upload & Preview Zone */
+#imagePreview {
+    display: flex !important;
+    flex-wrap: wrap;
+    min-height: 110px;
+    padding: 12px;
+    align-items: center;
+    gap: 12px;
+    border: 2px dashed #cbd5e0 !important;
+    border-radius: 12px;
+    background-color: #fdfdfd !important;
+    transition: border-color 0.3s ease;
+}
+
+.selected-image-card {
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.selected-image-card:hover {
+    transform: scale(1.05);
+}
+
+/* Custom Scrollbar for better UX */
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: #a0aec0;
+}
+
+/* Add Room Button */
+.btn-add-room {
+    background: #21cc7a;
+    color: #fff;
+    padding: 12px 25px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-add-room:hover {
+    background: #19ac65;
+    box-shadow: 0 8px 15px rgba(33, 204, 122, 0.2);
+}
+
+
+/* Header Styling */
+.category-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.subheading { color: #21cc7a; text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+.header-divider { border: 0; height: 1px; background: #e2e8f0; margin-bottom: 30px; }
+
+/* Modal & Card */
+.modal-overlay { 
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); 
+    align-items: center; justify-content: center; z-index: 1000; 
+}
+
+.admin-card { 
+    background: white; border-radius: 20px; width: 480px; max-width: 95%; 
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); position: relative; overflow: hidden; 
+}
+
+.modal-header { padding: 30px 30px 10px; }
+.modal-subtitle { color: #64748b; font-size: 13px; margin-top: 5px; }
+
+/* Form Elements */
+.modal-body { padding: 20px 30px 30px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+
+.form-control { 
+    width: 100%; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 10px; 
+    font-size: 14px; transition: all 0.2s; background: #f8fafc; 
+}
+.form-control:focus { border-color: #21cc7a; outline: none; background: #fff; box-shadow: 0 0 0 4px rgba(33, 204, 122, 0.1); }
+
+/* Offer Input */
+.offer-input-wrapper { position: relative; }
+.percent-tag { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-weight: 800; color: #21cc7a; font-size: 12px; }
+
+/* File Upload Zone */
+.file-upload-zone { 
+    border: 2px dashed #cbd5e0; border-radius: 12px; background: #f1f5f9; 
+    cursor: pointer; transition: 0.3s; text-align: center; position: relative; 
+}
+.file-upload-zone:hover { border-color: #21cc7a; background: #f0fff4; }
+
+#preview-container { min-height: 140px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#preview-img { width: 100%; max-height: 180px; display: none; object-fit: cover; border-radius: 10px; }
+.upload-icon { font-size: 24px; margin-bottom: 5px; color: #94a3b8; }
+#placeholder-text { color: #94a3b8; font-size: 13px; font-weight: 500; }
+
+/* Buttons */
+.add-btn { background: #0f172a; color: white; border: none; padding: 12px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+.add-btn:hover { background: #1e293b; transform: translateY(-1px); }
+
+.submit-btn { 
+    background: #21cc7a; color: white; border: none; padding: 16px; width: 100%; 
+    border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s; margin-top: 10px; 
+}
+.submit-btn:hover { background: #1bad66; box-shadow: 0 10px 15px -3px rgba(33, 204, 122, 0.3); }
+
+.close-modal { position: absolute; top: 20px; right: 20px; font-size: 24px; color: #94a3b8; cursor: pointer; transition: 0.2s; }
+.close-modal:hover { color: #1e293b; }
+
+
+/* ================= CATEGORY PAGE ================= */
+
+.category-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.category-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Image */
+.cat-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Content */
+.cat-content {
+  padding: 20px;
+}
+
+.cat-content h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+.cat-content p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  height: 60px;
+  overflow: hidden;
+}
+
+/* Offer Badge */
+.offer {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #21cc7a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 20px;
+  box-shadow: 0 5px 10px rgba(33, 204, 122, 0.3);
+}
+
+.category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.category-card:hover::after {
+  opacity: 1;
+}
+
+.view-btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: #21cc7a;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-decoration: none;
+}
