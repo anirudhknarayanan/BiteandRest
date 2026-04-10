@@ -1848,7 +1848,7 @@ body {
 
 /* Content */
 .cat-content {
-  padding: 20px;
+  padding-bottom: 60px;
 }
 
 .cat-content h3 {
@@ -1862,8 +1862,13 @@ body {
   font-size: 14px;
   color: #666;
   line-height: 1.6;
-  height: 60px;
+  max-height: 60px;
   overflow: hidden;
+  transition: 0.3s;
+}
+
+.cat-content p.show {
+  max-height: none;
 }
 
 /* Offer Badge */
@@ -1887,6 +1892,7 @@ body {
   background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
   opacity: 0;
   transition: 0.3s;
+  pointer-events: none;
 }
 
 .category-card:hover::after {
@@ -1902,4 +1908,65 @@ body {
   border-radius: 8px;
   font-size: 13px;
   text-decoration: none;
+}
+/* ACTION BUTTONS (overlay style) */
+.cat-actions {
+  position: absolute;
+  bottom: 15px;   /* bring inside */
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+/* Enable click only on buttons */
+.cat-actions a,
+.cat-actions button {
+  pointer-events: auto; /* ✅ buttons still clickable */
+}
+
+/* Show buttons on hover */
+.category-card:hover .cat-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Common button style */
+.cat-actions a,
+.cat-actions button {
+  flex: 1;
+  margin: 0 5px;
+  padding: 8px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+/* Edit button */
+.btn-edit {
+  background: #3498db;
+  color: #fff;
+}
+
+.btn-edit:hover {
+  background: #217dbb;
+}
+
+/* Delete button */
+.btn-delete {
+  background: #e74c3c;
+  color: #fff;
+}
+
+.btn-delete:hover {
+  background: #c0392b;
 }

@@ -2,58 +2,92 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>BitE and ResT | Admin Dashboard</title>
 
+  <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
 
+  <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/open-iconic/1.1.1/font/css/open-iconic-bootstrap.min.css">
 
+  <!-- Animations -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
 
+  <!-- Owl Carousel -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+
+  <!-- jQuery UI -->
   <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
 
+  <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet" />
 
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Toastify -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 
+  <!-- Custom CSS -->
   <link rel="stylesheet" href="/css/style.css">
+
 </head>
 
 <body>
+
+  {{!-- ================= HEADER ================= --}}
   {{#if showHeader}}
     {{> userHeader}}
   {{/if}}
 
+  {{!-- ================= MAIN CONTENT ================= --}}
   {{{body}}}
 
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  {{!-- ================= SCRIPTS ================= --}}
+
+  <!-- jQuery (must be first) -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- jQuery UI -->
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+  <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Owl Carousel -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 
+  <!-- Toastify -->
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+  <!-- Google Auth -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Global Scripts -->
   <script>
     $(document).ready(function () {
-      // Owl Carousel Global Settings
-      if($(".home-slider").length) {
+
+      /* ================= HOME SLIDER ================= */
+      if ($(".home-slider").length) {
         $(".home-slider").owlCarousel({
           items: 1,
           loop: true,
           autoplay: true,
           autoplayTimeout: 5000,
-          animateOut: 'fadeOut',
-          animateIn: 'fadeIn',
-          nav: false,
-          dots: true
+          animateOut: "fadeOut",
+          animateIn: "fadeIn",
+          dots: true,
+          nav: false
         });
       }
 
-      if($(".carousel-testimony").length) {
+      /* ================= TESTIMONIAL ================= */
+      if ($(".carousel-testimony").length) {
         $(".carousel-testimony").owlCarousel({
           items: 1,
           loop: true,
@@ -68,9 +102,9 @@
         });
       }
 
-      // Global Datepicker Defaults
+      /* ================= DATE PICKER ================= */
       $(".checkin_date, .checkout_date").attr("placeholder", "Select date");
-      
+
       $(".checkin_date").datepicker({
         dateFormat: "dd-mm-yy",
         minDate: 0,
@@ -84,8 +118,10 @@
         dateFormat: "dd-mm-yy",
         minDate: 0
       });
+
     });
   </script>
+
 </body>
 
 </html>

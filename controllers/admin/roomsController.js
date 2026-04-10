@@ -6,11 +6,11 @@ const availabeRooms = (req, res) => {
 
     }
 }
-const loadCategoryPage =async (req, res) => {
+const loadCategoryPage = async (req, res) => {
     try {
         const categories = await Category.find().lean();
         console.log(categories);
-        
+
 
         res.render('admin/category', {
             categories
@@ -25,7 +25,7 @@ const loadCategoryPage =async (req, res) => {
 const addCategory = async (req, res) => {
     try {
         const { name, description, offerPercentage } = req.body
-         if (!req.file) {
+        if (!req.file) {
             return res.status(400).json({ message: "Image is required" });
         }
         const newCategory = new Category({
@@ -43,11 +43,27 @@ const addCategory = async (req, res) => {
         res.status(500).json({ message: 'Error adding category' });
     }
 }
+const deleteCategory = async (req, res) => {
+    try {
+        const { id } = req.params
+        const category = await Category.findByIdAndDelete(id);
 
+        if (!category) {
+            return res.status(404).json({ message: "Category not found" });
+        }
+
+        return res.status(200).json({ message: "Category deleted successfully" });
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ message: "Server error" });
+
+    }
+}
 
 export default {
     availabeRooms,
     loadCategoryPage,
-    addCategory
+    addCategory,
+    deleteCategory
 
 }

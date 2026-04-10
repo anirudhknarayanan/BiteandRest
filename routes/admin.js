@@ -13,9 +13,10 @@ router.post("/login",adminController.postLogin)
 
 // room manegement
 
-router.get("/availableRooms",roomsController.availabeRooms)
-router.get("/category",roomsController.loadCategoryPage)
-router.post('/addCategory', upload.single('mainImage'), roomsController.addCategory);
+router.get("/availableRooms",verifyAdminToken,roomsController.availabeRooms)
+router.get("/category",verifyAdminToken,roomsController.loadCategoryPage)
+router.post('/addCategory',verifyAdminToken, upload.single('mainImage'), roomsController.addCategory);
+router.delete('/deleteCategory/:id',verifyAdminToken,roomsController.deleteCategory)
 
 
 export default router
